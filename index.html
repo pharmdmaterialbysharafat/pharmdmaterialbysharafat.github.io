@@ -170,6 +170,7 @@ const DRIVE = [
  {title:"Antibiotics",year:5,subject:"Medicinal Chemistry",type:"notes",link:"antibiotics-medicinal.pdf",pdf:true},
  {title:"Pharmaceutical Marketing Notes",year:5,subject:"Pharmaceutical Marketing",type:"notes",link:"pharmaceutical-marketing-notes.pdf",pdf:true}
 ];
+const EXTRA_SUBJECTS={5:["Pharmaceutical Technology"]};
 const PROF = {1:"1st Prof",2:"2nd Prof",3:"3rd Prof",4:"4th Prof",5:"5th Prof"};
 let state = {prof:"all", type:"all", subject:"all", q:""};
 let saved = new Set(JSON.parse(localStorage.getItem("pharmd-saved")||"[]"));
@@ -185,7 +186,7 @@ function profCards(){
   document.querySelectorAll(".prof").forEach(b=>b.onclick=()=>{state.prof=b.dataset.prof==="all"?"all":+b.dataset.prof;render();});
 }
 function subjects(){
-  const subs=[...new Set(DRIVE.filter(r=>state.prof==="all"||r.year===state.prof).map(r=>r.subject))].sort();
+  const subs=[...new Set([...DRIVE.filter(r=>state.prof==="all"||r.year===state.prof).map(r=>r.subject),...(state.prof==="all"?Object.values(EXTRA_SUBJECTS).flat():(EXTRA_SUBJECTS[state.prof]||[]))])].sort();
   if(state.subject!=="all"&&!subs.includes(state.subject)) state.subject="all";
   $("subjectSel").innerHTML = `<option value="all" ${state.subject==="all"?"selected":""}>All Subjects</option>` + subs.map(s=>`<option value="${esc(s)}" ${state.subject===s?"selected":""}>${esc(s)}</option>`).join("");
 }
