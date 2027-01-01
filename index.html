@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PharmD Notes by Dr. Sharafat</title>
+<meta name="description" content="Books, Notes & Past Papers — 1st to 5th Prof. For PharmD students of The Islamia University of Bahawalpur (IUB).">
+<meta name="theme-color" content="#07332f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PharmD Notes">
+<style>
+:root{--teal:#07332f;--teal2:#0b4a43;--gold:#c9a227;--gold2:#e6c85a;--bg:#f6f3ea;--card:#fff;--text:#17201e;--muted:#5d6b67;--line:#e3ddcb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
+header{background:linear-gradient(150deg,var(--teal),var(--teal2));color:#fff;padding:28px 20px 22px;border-bottom:4px solid var(--gold)}
+header .uni{color:var(--gold2);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+header h1{font-size:28px;line-height:1.15;margin:6px 0 4px}
+header p{color:#d8e6e2;font-size:14px}
+#installBtn{display:none;margin-top:14px;background:var(--gold);color:#1d1802;border:0;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:800;cursor:pointer}
+#iosHint{display:none;margin-top:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:18px 16px}
+.profs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:left;font:inherit}
+.prof b{display:block;font-size:17px;color:var(--teal)}
+.prof span{font-size:12px;color:var(--muted)}
+.prof.active{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.controls{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+input[type=search],select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:#fff;font-family:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.count{color:var(--muted);font-size:13px;margin:4px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.badge{align-self:flex-start;background:#f3e9c8;color:#6d5710;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;text-transform:uppercase;letter-spacing:.03em}
+.badge.pdf{background:#e2efec;color:var(--teal2)}
+.card h3{font-size:16px;line-height:1.3}
+.meta{color:var(--muted);font-size:13px}
+.actions{margin-top:auto;display:flex;gap:8px}
+.open{flex:1;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:11px}
+.open.disabled{background:#d8d2bf;color:#6d6752;pointer-events:none}
+.save{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 14px;font-size:16px;cursor:pointer}
+.save.on{background:#f3e9c8;border-color:var(--gold)}
+h2.section{font-size:19px;color:var(--teal);margin:26px 0 6px}
+.note{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:15px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:10}
+nav button{flex:1;background:none;border:0;padding:12px 4px 14px;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
+nav button.active{color:var(--teal);box-shadow:0 -3px 0 var(--gold) inset}
+.dl{flex:1;text-align:center;background:#fff;color:var(--teal);border:2px solid var(--teal);text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:9px}
+button.open{border:0;cursor:pointer;font-family:inherit}
+#reader{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;flex-direction:column}
+#reader[hidden]{display:none}
+.reader-bar{background:var(--teal);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:3px solid var(--gold)}
+.reader-bar h2{flex:1;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reader-back{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+.reader-dl{background:var(--gold);color:#1d1802;text-decoration:none;border-radius:999px;padding:10px 14px;font-weight:800;font-size:14px;white-space:nowrap}
+#readerFrame{flex:1;width:100%;border:0;background:#fff}
+.reader-note{padding:8px 14px;color:var(--muted);font-size:12px;text-align:center}
+footer{max-width:860px;margin:0 auto;padding:6px 16px 20px;color:var(--muted);font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="uni">The Islamia University of Bahawalpur</div>
+  <h1>PharmD Notes by Dr. Sharafat</h1>
+  <p>Books, Notes &amp; Past Papers — 1st to 5th Prof</p>
+  <button id="installBtn">📲 Install App</button>
+  <div id="iosHint">iPhone par install karne ke liye: Safari mein <b>Share</b> button dabayein, phir <b>“Add to Home Screen”</b> choose karein.</div>
+</header>
+<main>
+  <section id="view-home">
+    <div class="profs" id="profCards"></div>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search by title or subject…">
+      <div class="row" id="typeChips">
+        <button class="chip active" data-type="all">All</button>
+        <button class="chip" data-type="book">Books</button>
+        <button class="chip" data-type="notes">Notes</button>
+        <button class="chip" data-type="past_paper">Past Papers</button>
+      </div>
+      <select id="subjectSel"><option value="all">All Subjects</option></select>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>Nothing here yet. Try another search or Prof.</div>
+
+  </section>
+
+  <section id="view-saved" hidden>
+    <h2 class="section" style="margin-top:2px">Saved</h2>
+    <p class="note">Aap ke save kiye hue notes yahan milenge (isi phone par save hote hain).</p>
+    <div class="grid" id="savedGrid"></div>
+    <div class="empty" id="savedEmpty" hidden>Abhi kuch save nahi kiya. Kisi card par ☆ dabayein.</div>
+  </section>
+</main>
+<footer>PharmD Notes by Dr. Sharafat — for IUB PharmD students (1st to 5th Prof). More universities coming soon, In Sha Allah. Notes are shared for study purposes; please respect copyright of books and authors.</footer>
+<section id="reader" hidden aria-label="PDF reader">
+  <div class="reader-bar">
+    <button class="reader-back" id="readerBack">← Back</button>
+    <h2 id="readerTitle">PDF</h2>
+    <a class="reader-dl" id="readerDownload" href="#" rel="noopener" download>⬇ Download</a>
+  </div>
+  <iframe id="readerFrame" title="PDF preview" allow="autoplay"></iframe>
+  <div class="reader-note">PDF load na ho to Download button se download kar lein.</div>
+</section>
+<nav>
+  <button id="navHome" class="active">🏠 Home</button>
+  <button id="navSaved">☆ Saved</button>
+</nav>
+
+<script>
+const DRIVE = [
+ {title:"English Notes",year:1,subject:"English",type:"notes",link:"https://drive.google.com/drive/folders/1CcwindzmQT9KE1sAVRt2DnvR2Yv97-PU"},
+ {title:"Physiology Notes",year:1,subject:"Physiology",type:"notes",link:"https://drive.google.com/file/d/1a74G7KeVYjHDWUTQ2tRrqgFf0J0DPJz-/view?usp=drivesdk"},
+ {title:"Physical Pharmacy",year:1,subject:"Physical Pharmacy",type:"notes",link:"https://drive.google.com/file/d/1jP5UpOSQ2eh2ledteD5XsWODkQdOy8as/view?usp=drivesdk"},
+ {title:"Anatomy",year:1,subject:"Anatomy",type:"notes",link:"https://drive.google.com/file/d/1e6otosj63PLlhFUfHWYGjGm1QQRQV_Gq/view?usp=drivesdk"},
+ {title:"Biochemistry Notes",year:1,subject:"Organic Chemistry",type:"notes",link:"https://drive.google.com/file/d/1lkWtuJnZ26lsxsApNbSSNO9xgG3ZXl7n/view?usp=drivesdk"},
+ {title:"Organic Chemistry",year:1,subject:"Organic Chemistry",type:"notes",link:"https://drive.google.com/file/d/1q6QgrsULAEzX4kcDRjOfKirsr6XueDA5/view?usp=drivesdk"},
+ {title:"Biochemistry Drive link",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/drive/folders/1PRSHv3RHfMqgb7HG41AWLtnY-kmGOKH7"},
+ {title:"Physical Pharmacy Drive link",year:1,subject:"Physical Pharmacy",type:"notes",link:"https://drive.google.com/file/d/1DjVKEyjbySNjxNVXNa-bMEiY4LluqZY1/view?usp=drivesdk"},
+ {title:"Anatomy And Physiology",year:1,subject:"Physiology",type:"notes",link:"https://drive.google.com/file/d/1VJfVGN_uvAlhJU3W9_R2NdoFiyl-ilGU/view?usp=drivesdk"},
+ {title:"Pharmacognosy",year:2,subject:"Pharmacognosy",type:"notes",link:"https://drive.google.com/file/d/1BIWJ4a-2_fYM4Pprb3S-cKfwCUN83lJx/view?usp=drivesdk"},
+ {title:"Microbiology",year:2,subject:"Microbiology",type:"notes",link:"https://drive.google.com/drive/folders/1B874iCTd59OMTCWY_MY9I5uMcRQVlkF4"},
+ {title:"Pharmacology",year:2,subject:"Pharmacology",type:"notes",link:"https://drive.google.com/file/d/1wiM4j64R_S2iajWwljmN4y0eyX1b2mIz/view?usp=drivesdk"},
+ {title:"Pharmacognosy",year:3,subject:"Advanced Pharmacognosy",type:"notes",link:"https://drive.google.com/drive/folders/1g1WnnxJzSN7u6HRxg2_VP2dcbGfaqLOj"},
+ {title:"Pharmacology",year:3,subject:"Advanced Pharmacology",type:"notes",link:"https://drive.google.com/drive/folders/10xs-BsjbM3AmJAKRuGGMQeoG89QQu2dL"},
+ {title:"Pathology",year:3,subject:"Pathology",type:"notes",link:"https://drive.google.com/drive/folders/1-sIDD576CWGGTlkJ9oQTkJZDhpFuawtO"},
+ {title:"Instrumentation",year:3,subject:"Pharmaceutical Analysis",type:"notes",link:"https://drive.google.com/drive/folders/1qeN4gTKY2dQBlEq475oR7iK3A37TArim"},
+ {title:"Biopharmaceutics",year:4,subject:"Biopharmaceutics",type:"notes",link:"https://drive.google.com/drive/folders/1v3AQ1LDMhy-q9HBqQZAhThDSaVmpefVo"},
+ {title:"Copy Of Industrial Pharmacy",year:4,subject:"Industrial Pharmacy",type:"notes",link:"https://drive.google.com/file/d/1b2dwWX7E1Qvd_HgYWVOJGkaVXiL7i5X_/view?usp=drivesdk"},
+ {title:"Final Prof Drive notes",year:5,subject:"Medicinal Chemistry",type:"notes",link:"https://drive.google.com/drive/folders/14FUCJI6xERTgaAkcReLf2BUoMNE2FdEp"},
+ {title:"Reproductive system anatomy",year:1,subject:"Anatomy",type:"notes",link:"https://drive.google.com/file/d/1Qlegj4hTWcwhd3qykyH8DUxCsaMqFgh5/view?usp=drivesdk",pdf:true},
+ {title:"Integumentary system anatomy",year:1,subject:"Anatomy",type:"notes",link:"https://drive.google.com/file/d/1LwQWx5fK7y47RR7epPEV7qqFqzIVuPMk/view?usp=drivesdk",pdf:true},
+ {title:"Clinical Pharmacy II",year:5,subject:"Advanced Clinical Pharmacy",type:"notes",link:"https://drive.google.com/file/d/1dactXMy-XTAaCv2K2AEhPYevAbErYC-_/view?usp=drivesdk",pdf:true},
+ {title:"Anatomy notes",year:1,subject:"Anatomy",type:"notes",link:"https://drive.google.com/file/d/1y9SJfar8QGvZmsKqY9P13pzOx4NDhext/view?usp=drivesdk",pdf:true},
+ {title:"anatomical positions",year:1,subject:"Anatomy",type:"notes",link:"https://drive.google.com/file/d/1KqF6XUIeD6xEF_bsr_9R0zTGotGw1OaD/view?usp=drivesdk",pdf:true},
+ {title:"Chemistry of Lipids",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/file/d/10Z7S9seJOBkEZj7xwb_ioLDnTFx3bG_p/view?usp=drivesdk",pdf:true},
+ {title:"Medicinal+ Clinical past pprz",year:5,subject:"Medicinal Chemistry",type:"past_paper",link:"https://drive.google.com/file/d/1gE9MIhSqyaRCWTutJQnLe4bovyL1e034/view?usp=drivesdk",pdf:true},
+ {title:"Hair",year:1,subject:"Anatomy",type:"notes",link:"https://drive.google.com/file/d/1ubh20aVhSAIsXXTndPCHkfW15f0k6Jrg/view?usp=drivesdk",pdf:true},
+ {title:"Role of Forensic Pharmacist",year:5,subject:"Forensic Pharmacy",type:"notes",link:"https://drive.google.com/file/d/1EKiXVSKxHHjl9DJwkv_Iy9dagBOnVvNc/view?usp=drivesdk",pdf:true},
+ {title:"Terminologies related to Forensic Science",year:5,subject:"Forensic Pharmacy",type:"notes",link:"https://drive.google.com/file/d/1GmKW456QNvyZcWGxulgrehp1B9NMj_dJ/view?usp=drivesdk",pdf:true},
+ {title:"Harmone",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/file/d/18WDLw_Ru43SLBs7rYO_DM2wSFwQsxRwR/view?usp=drivesdk",pdf:true},
+ {title:"Biochemistry Complete notes",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/file/d/1Fk8FWAunkvu6ydSO6ZhI_gAJKhPnVgu3/view?usp=drivesdk",pdf:true},
+ {title:"Nucleic Acid",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/file/d/1VBNwZy2IQU3k0q3F-ihRHhuvK-aSWPBC/view?usp=drivesdk",pdf:true},
+ {title:"Bioenergetics",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/file/d/1P4xmXuni_F9dBTGDnZqk2FfuvoAUpPsn/view?usp=drivesdk",pdf:true},
+ {title:"Biotechnology",year:1,subject:"Biochemistry",type:"notes",link:"https://drive.google.com/file/d/1VmUmGnGPkNDIGGWEYLXF_mmEWcL5Nhk0/view?usp=drivesdk",pdf:true},
+ {title:"Enzyme",year:1,subject:"Biochemistry",type:"notes",link:"https://docs.google.com/presentation/d/1FeePNinrpV06arZio9dgb9dvO5qsXOeo/edit?usp=drivesdk&ouid=108747342916261670778&rtpof=true&sd=true",pdf:true},
+ {title:"Reaction of Monosaccharides",year:1,subject:"Biochemistry",type:"notes",link:"https://docs.google.com/presentation/d/1Wo2sdpD1jlmeRgEfKEpT2bvKFjMMN2-4/edit?usp=drivesdk&ouid=108747342916261670778&rtpof=true&sd=true",pdf:true},
+ {title:"Metabolism of lipid",year:1,subject:"Biochemistry",type:"notes",link:"https://docs.google.com/presentation/d/18trfTMp69uUK6l9Jz2arXmO6S0fRlp7a/edit?usp=drivesdk&ouid=108747342916261670778&rtpof=true&sd=true",pdf:true},
+ {title:"Chemistry of Protein and Amino acid",year:1,subject:"Biochemistry",type:"notes",link:"https://docs.google.com/presentation/d/1ySDlXndvjxm7yZ1IWDeKSxlg4PnEIdm4/edit?usp=drivesdk&ouid=108747342916261670778&rtpof=true&sd=true",pdf:true}
+];
+const PROF = {1:"1st Prof",2:"2nd Prof",3:"3rd Prof",4:"4th Prof",5:"5th Prof"};
+let state = {prof:"all", type:"all", subject:"all", q:""};
+let saved = new Set(JSON.parse(localStorage.getItem("pharmd-saved")||"[]"));
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function profCards(){
+  const counts = {};
+  DRIVE.forEach(r=>counts[r.year]=(counts[r.year]||0)+1);
+  let html = `<button class="prof ${state.prof==="all"?"active":""}" data-prof="all"><b>All Profs</b><span>${DRIVE.length} resources</span></button>`;
+  for(let y=1;y<=5;y++) html += `<button class="prof ${state.prof==y?"active":""}" data-prof="${y}"><b>${PROF[y]}</b><span>${counts[y]||0} resources</span></button>`;
+  $("profCards").innerHTML = html;
+  document.querySelectorAll(".prof").forEach(b=>b.onclick=()=>{state.prof=b.dataset.prof==="all"?"all":+b.dataset.prof;render();});
+}
+function subjects(){
+  const subs=[...new Set(DRIVE.filter(r=>state.prof==="all"||r.year===state.prof).map(r=>r.subject))].sort();
+  if(state.subject!=="all"&&!subs.includes(state.subject)) state.subject="all";
+  $("subjectSel").innerHTML = `<option value="all" ${state.subject==="all"?"selected":""}>All Subjects</option>` + subs.map(s=>`<option value="${esc(s)}" ${state.subject===s?"selected":""}>${esc(s)}</option>`).join("");
+}
+function fileId(link){const m=link.match(/\/(?:file|presentation)\/d\/([^/]+)/);return m?m[1]:"";} function isSlides(link){return link.includes("/presentation/");} function dlLink(link){const id=fileId(link);return isSlides(link)?`https://docs.google.com/presentation/d/${id}/export/pdf`:`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;}
+function card(r){
+  const id = r.link;
+  const on = saved.has(id);
+  const badge = r.pdf ? "PDF" : (r.link.includes("/folders/")?"Drive Folder":"Drive");
+  const actions = r.pdf
+    ? `<button class="open" data-read="${esc(id)}" data-title="${esc(r.title)}">📖 Read</button><a class="dl" href="${dlLink(r.link)}" rel="noopener" download>⬇ Download</a>`
+    : `<a class="open" href="${r.link}" target="_blank" rel="noopener">Open in Drive</a>`;
+  return `<article class="card"><span class="badge${r.pdf?" pdf":""}">${badge}</span>
+  <h3>${esc(r.title)}</h3><div class="meta">${esc(r.subject)} · ${PROF[r.year]} · ${r.type==="past_paper"?"Past Papers":r.type==="book"?"Book":"Notes"}</div>
+  <div class="actions">${actions}
+  <button class="save ${on?"on":""}" data-save="${esc(id)}" title="Save">${on?"★":"☆"}</button></div></article>`;
+}
+function openReader(title,link){
+  const id=fileId(link); if(!id) return;
+  $("readerTitle").textContent=title;
+  $("readerFrame").src=isSlides(link)?`https://docs.google.com/presentation/d/${id}/embed?start=false&loop=false`:`https://drive.google.com/file/d/${id}/preview`;
+  $("readerDownload").href=dlLink(link);
+  $("reader").hidden=false;
+  document.body.style.overflow="hidden";
+}
+function closeReader(){
+  $("reader").hidden=true;
+  $("readerFrame").src="about:blank";
+  document.body.style.overflow="";
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-read]");
+  if(b) openReader(b.dataset.title,b.dataset.read);
+});
+$("readerBack").onclick=closeReader;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("reader").hidden)closeReader();});
+function bindSave(scope){
+  scope.querySelectorAll("[data-save]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.save;
+    saved.has(id)?saved.delete(id):saved.add(id);
+    localStorage.setItem("pharmd-saved",JSON.stringify([...saved]));
+    render();
+  });
+}
+function render(){
+  profCards(); subjects();
+  const list = DRIVE.filter(r =>
+    (state.prof==="all"||r.year===state.prof) &&
+    (state.type==="all"||r.type===state.type) &&
+    (state.subject==="all"||r.subject===state.subject) &&
+    (r.title+" "+r.subject).toLowerCase().includes(state.q));
+  $("grid").innerHTML = list.map(card).join("");
+  $("empty").hidden = list.length>0;
+  $("count").textContent = list.length + " resources";
+  bindSave($("grid"));
+  const sv = DRIVE.filter(r=>saved.has(r.link));
+  $("savedGrid").innerHTML = sv.map(card).join("");
+  $("savedEmpty").hidden = sv.length>0;
+  bindSave($("savedGrid"));
+}
+function show(savedView){
+  $("view-home").hidden = savedView; $("view-saved").hidden = !savedView;
+  $("navHome").classList.toggle("active",!savedView);
+  $("navSaved").classList.toggle("active",savedView);
+  window.scrollTo(0,0);
+}
+$("navHome").onclick=()=>show(false);
+$("navSaved").onclick=()=>show(true);
+$("search").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render();});
+$("subjectSel").addEventListener("change",e=>{state.subject=e.target.value;render();});
+document.querySelectorAll("#typeChips .chip").forEach(b=>b.onclick=()=>{
+  state.type=b.dataset.type;
+  document.querySelectorAll("#typeChips .chip").forEach(c=>c.classList.toggle("active",c===b));
+  render();
+});
+render();
+
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault(); deferredPrompt=e; $("installBtn").style.display="inline-block";
+});
+$("installBtn").onclick=async()=>{
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null; $("installBtn").style.display="none";
+};
+window.addEventListener("appinstalled",()=>{$("installBtn").style.display="none";});
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(isIOS&&!standalone) $("iosHint").style.display="block";
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
