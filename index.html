@@ -91,6 +91,11 @@ footer{max-width:860px;margin:0 auto;padding:6px 16px 20px;color:var(--muted);fo
 
   </section>
 
+  <section id="view-syllabus" hidden>
+    <h2 class="section" style="margin-top:2px">PharmD Syllabus — All Profs (IUB)</h2>
+    <p class="note">1st to 5th Prof ka mukammal syllabus. Read app ke andar hoga, Download bhi app ke andar percent ke saath hoga.</p>
+    <div class="grid"><article class="card"><span class="badge pdf">PDF</span><h3>PHARM-D Syllabus IUB</h3><div class="meta">All Profs · Syllabus</div><div class="actions"><button class="open" data-read="syllabus.pdf" data-title="PHARM-D Syllabus IUB">📖 Read</button><a class="dl" href="syllabus.pdf" rel="noopener" download data-dl="syllabus.pdf" data-title="PHARM-D Syllabus IUB">⬇ Download</a></div></article></div>
+  </section>
   <section id="view-saved" hidden>
     <h2 class="section" style="margin-top:2px">Saved</h2>
     <p class="note">Aap ke save kiye hue notes yahan milenge (isi phone par save hote hain).</p>
@@ -111,6 +116,7 @@ footer{max-width:860px;margin:0 auto;padding:6px 16px 20px;color:var(--muted);fo
 <nav>
   <button id="navHome" class="active">🏠 Home</button>
   <button id="navSaved">☆ Saved</button>
+  <button id="navSyllabus">📋 Syllabus</button>
 </nav>
 
 <script>
@@ -181,7 +187,7 @@ function subjects(){
   if(state.subject!=="all"&&!subs.includes(state.subject)) state.subject="all";
   $("subjectSel").innerHTML = `<option value="all" ${state.subject==="all"?"selected":""}>All Subjects</option>` + subs.map(s=>`<option value="${esc(s)}" ${state.subject===s?"selected":""}>${esc(s)}</option>`).join("");
 }
-function fileId(link){const m=link.match(/\/(?:file|presentation)\/d\/([^/]+)/);return m?m[1]:"";} function isSlides(link){return link.includes("/presentation/");} function dlLink(link){const id=fileId(link);return isSlides(link)?`https://docs.google.com/presentation/d/${id}/export/pdf`:`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;}
+function fileId(link){const m=link.match(/\/(?:file|presentation)\/d\/([^/]+)/);return m?m[1]:"";} function isSlides(link){return link.includes("/presentation/");} function dlLink(link){if(link.endsWith(".pdf")&&!link.startsWith("http"))return link;const id=fileId(link);return isSlides(link)?`https://docs.google.com/presentation/d/${id}/export/pdf`:`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;}
 function card(r){
   const id = r.link;
   const on = saved.has(id);
@@ -195,9 +201,9 @@ function card(r){
   <button class="save ${on?"on":""}" data-save="${esc(id)}" title="Save">${on?"★":"☆"}</button></div></article>`;
 }
 function openReader(title,link){
-  const id=fileId(link); if(!id) return;
+  const id=fileId(link); if(!id && !link.endsWith(".pdf")) return;
   $("readerTitle").textContent=title;
-  $("readerFrame").src=isSlides(link)?`https://docs.google.com/presentation/d/${id}/embed?start=false&loop=false`:`https://drive.google.com/file/d/${id}/preview`;
+   $("readerFrame").src=link.endsWith(".pdf")&&!link.startsWith("http")?link:(isSlides(link)?`https://docs.google.com/presentation/d/${id}/embed?start=false&loop=false`:`https://drive.google.com/file/d/${id}/preview`);
   $("readerDownload").href=dlLink(link); $("readerDownload").dataset.dl=link; $("readerDownload").dataset.title=title;
   $("reader").hidden=false;
   document.body.style.overflow="hidden";
@@ -237,14 +243,16 @@ function render(){
   $("savedEmpty").hidden = sv.length>0;
   bindSave($("savedGrid"));
 }
-function show(savedView){
-  $("view-home").hidden = savedView; $("view-saved").hidden = !savedView;
-  $("navHome").classList.toggle("active",!savedView);
-  $("navSaved").classList.toggle("active",savedView);
+function show(view){
+  $("view-home").hidden = view!=="home"; $("view-saved").hidden = view!=="saved"; $("view-syllabus").hidden = view!=="syllabus";
+  $("navHome").classList.toggle("active",view==="home");
+  $("navSaved").classList.toggle("active",view==="saved");
+  $("navSyllabus").classList.toggle("active",view==="syllabus");
   window.scrollTo(0,0);
 }
-$("navHome").onclick=()=>show(false);
-$("navSaved").onclick=()=>show(true);
+$("navHome").onclick=()=>show("home");
+$("navSaved").onclick=()=>show("saved");
+$("navSyllabus").onclick=()=>show("syllabus");
 $("search").addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render();});
 $("subjectSel").addEventListener("change",e=>{state.subject=e.target.value;render();});
 document.querySelectorAll("#typeChips .chip").forEach(b=>b.onclick=()=>{
@@ -253,7 +261,7 @@ document.querySelectorAll("#typeChips .chip").forEach(b=>b.onclick=()=>{
   render();
 });
 async function downloadPdf(link,title,btn){
-  if(!isSlides(link)) return false;
+  if(!isSlides(link)&&!link.endsWith(".pdf")) return false;
   try{
     const res=await fetch(dlLink(link));
     if(!res.ok) throw new Error("bad");
@@ -282,7 +290,7 @@ async function downloadPdf(link,title,btn){
 }
 document.addEventListener("click",async e=>{
   const a=e.target.closest("[data-dl]");
-  if(a && isSlides(a.dataset.dl)){
+  if(a && (isSlides(a.dataset.dl)||a.dataset.dl.endsWith(".pdf"))){
     e.preventDefault();
     const old=a.textContent; a.textContent="Downloading…";
     const ok=await downloadPdf(a.dataset.dl,a.dataset.title,a);
